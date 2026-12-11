@@ -332,3 +332,4 @@ dialog{width:calc(100% - 24px);max-height:92dvh}
 html[data-motion=off] .reading-progress{display:none}
 html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.motion-enabled .reveal-target{opacity:1;transform:none}.reading-progress{display:none}.motion-enabled .portrait img{transform:none}}
+.repo-links>a:first-child{grid-column:1/-1}
