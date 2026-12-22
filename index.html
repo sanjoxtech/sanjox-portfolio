@@ -1,37 +1,101 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sanjay Kumar — Engineering Leader & AI Systems Builder</title>
-<meta name="description" content="Sanjay Kumar: former Head of Engineering at Drive lah. Building teams, reliable platforms and practical AI systems. Explore leadership work, FactoryOS, InferStack and Model Foundry.">
-<meta name="theme-color" content="#f6f5f0"><link rel="canonical" href="https://sanjox.tech/">
-<meta property="og:title" content="Sanjay Kumar — Leadership meets deep engineering"><meta property="og:description" content="Engineering leadership, platform architecture and the systems that make AI useful."><meta property="og:type" content="website"><meta property="og:url" content="https://sanjox.tech/"><meta property="og:image" content="https://sanjox.tech/sanjay.jpg">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261211-results"><script src="script.js?v=20261211-results" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sanjay Kumar — Engineering Leader &amp; AI Systems Builder</title>
+<meta name="description" content="Sanjay Kumar, former Head of Engineering at Drive lah. Explore production AI agents, distributed systems and InferStack, my open-source LLM inference engine.">
+<meta name="theme-color" content="#08081a">
+<link rel="canonical" href="https://sanjox.tech/">
+<meta property="og:title" content="Sanjay Kumar — Engineering Leader &amp; AI Systems Builder">
+<meta property="og:description" content="Selected work in AI infrastructure, agent evaluation and engineering leadership.">
+<meta property="og:image" content="https://sanjox.tech/assets/sunset.webp">
+<meta property="og:url" content="https://sanjox.tech/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" as="font" href="assets/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/sunset.webp">
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="reading-progress" aria-hidden="true"><span></span></div><header class="site-header"><a class="brand" href="#" aria-label="Sanjay Kumar home">sanjay<span class="brand-dot">.</span><span class="brand-surname">kumar</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span>+</span></button><nav id="navigation" aria-label="Main navigation"><a href="#work">Selected work</a><a href="#systems">AI systems</a><a href="#about">About</a><button class="motion-toggle" aria-pressed="true" aria-label="Motion effects">Motion <span class="motion-state">on</span><span class="motion-indicator" aria-hidden="true"></span></button><a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a></nav></header>
-<main id="main">
-<section class="hero wrap" aria-labelledby="hero-title">
-<div class="hero-copy"><div class="eyebrow availability"><span class="status-dot"></span> Open to engineering leadership roles</div><h1 id="hero-title"><span class="hero-line">Build the team.</span><span class="hero-line">Shape the system.</span><span class="hero-line"><em>Make it matter.</em></span></h1><p class="hero-intro">I’m Sanjay. An engineering leader who connects people, platforms and AI to turn difficult problems into working systems.</p><p class="hero-context">Previously Head of Engineering at Drive lah.<br>Now building at the intersection of models, inference and agents.</p><div class="hero-actions"><a class="button primary" href="#work">Explore my work <span>↗</span></a><a class="text-link" href="assets/Sanjay-Kumar-Resume.pdf" target="_blank" rel="noopener">View résumé <span aria-hidden="true">↗</span></a></div></div>
-<figure class="portrait"><img src="sanjay.jpg" alt="Sanjay Kumar outdoors" width="767" height="800" fetchpriority="high"><figcaption><span>DELHI, INDIA</span><span>People × Systems × AI</span></figcaption><div class="portrait-note"><span class="tiny">THE THROUGH LINE</span><p>Hands-on with systems.<br>Intentional with people.</p><span class="note-mark" aria-hidden="true">↗</span></div></figure>
-<div class="hero-bottom"><span>10+ years building products & platforms</span><span>Led 12–15 engineers</span><a href="#work">A closer look <span aria-hidden="true">↓</span></a></div>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.79-.25.79-.56v-2.16c-3.23.71-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.2 1.19a11.2 11.2 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7"/></symbol>
+<symbol id="in" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2m1.3 8.4h3.3V20H4.3zm1.65-5.3a1.9 1.9 0 1 0 .01 3.8 1.9 1.9 0 0 0-.01-3.8M10 9.4V20h3.3v-5.3c0-3.5 3.5-3.6 3.5-.1V20H20v-6c0-5.7-5-5.9-6.8-3.3V9.4z"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 2h6.6l5.6 7.5L19.7 2H22l-7.7 8.9L23 22h-6.6l-6-7.9L3.5 22H1.2l8.1-9.3zM4.4 3.7l12.8 16.6h2.4L6.7 3.7z"/></symbol>
+</svg>
+<a class="skip" href="#work">Skip to work</a>
+<main>
+<section class="hero" id="home" aria-label="Introduction">
+<div class="scene" aria-hidden="true"><div class="stars"></div><i></i></div>
+<header class="wrap">
+<a class="brand" href="#home"><img src="assets/favicon.svg" alt="" width="42" height="42">sanjox<span>.</span></a>
+<nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#arrow"/></svg></a>
+<button class="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><b></b><b></b></button>
+</header>
+<div class="wrap center">
+<div class="status">Open to opportunities</div>
+<h1>Sanjay Kumar<span>.</span></h1>
+<h2>Engineering leader <em>&amp;</em> AI systems builder</h2>
+<p>Former Head of Engineering at Drive lah. I build distributed systems, production AI agents and open-source tools for LLM inference.</p>
+<div class="actions"><a class="primary" href="#contact">Get in touch <svg><use href="#arrow"/></svg></a>
+<div class="social"><a aria-label="GitHub" href="https://github.com/sanjoxtech"><svg><use href="#gh"/></svg></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/sanjoxtech/"><svg><use href="#in"/></svg></a><a aria-label="X" href="https://x.com/sanjoxbuilds"><svg><use href="#x"/></svg></a></div></div>
+</div>
+<div class="wrap base"><a href="#work"><svg><use href="#down"/></svg>Scroll to explore</a>
+<button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button></div>
 </section>
-<section class="work-section wrap section" id="work" aria-labelledby="work-title"><div class="section-heading"><div><p class="eyebrow">01 / SELECTED WORK</p><h2 id="work-title">From decisions<br>to <em>working systems.</em></h2></div><p>Leadership is visible in what a team can ship, operate and improve. A few problems I’ve worked on.</p></div>
-<div class="work-grid">
-<article class="work-card feature"><div class="card-meta"><span>01 / PLATFORM & LEADERSHIP</span><span>Drive lah · SG / AU</span></div><div class="mini-architecture" aria-hidden="true"><span class="arch-source">One marketplace</span><span class="arch-line"></span><div class="arch-domains"><span>Reservations</span><span>Trips</span><span>Payments</span></div><div class="arch-foundation">Contracts · Events · Delivery foundations</div></div><h3>Make a complex marketplace<br>easier to evolve.</h3><p>Domain boundaries, dependable contracts and a staged path from existing systems to a new Trip Management System.</p><div class="card-footer"><span>Architecture · gRPC · Kafka · AWS</span><button class="circle-link" data-story="marketplace" aria-label="Read marketplace transformation case study">↗</button></div></article>
-<article class="work-card ai-card"><div class="card-meta"><span>02 / PRODUCTION AI</span><span>Drive lah</span></div><div class="agent-visual" aria-hidden="true"><div class="agent-core">AI<span>+ tools</span></div><span class="agent-label a1">Support</span><span class="agent-label a2">Sales</span><span class="agent-label a3">Verification</span><span class="agent-label a4">Human handoff</span></div><h3>Put agents inside<br>real operational workflows.</h3><p>8 production agents across support, sales, verification and collections: 60% of support volume handled by AI, an 89% collection rate, and 23% sales conversion vs 11% for the human team, with human hand-off.</p><div class="card-footer"><span>Agents · MCP · Retrieval · Operations</span><button class="circle-link" data-story="agents" aria-label="Read production AI workflows case study">↗</button></div></article>
-<article class="work-card horizontal"><div><div class="card-meta"><span>03 / ENGINEERING EFFECTIVENESS</span></div><h3>A shorter path from<br>ticket to reviewable code.</h3><p>Connecting Jira, Lambda, GitHub Actions and coding agents while keeping validation and human review in the loop.</p></div><div class="pipeline" aria-hidden="true"><span>Issue</span><b>→</b><span>Agent</span><b>→</b><span>Review</span></div><button class="circle-link" data-story="delivery" aria-label="Read AI engineering delivery case study">↗</button></article>
-</div></section>
-<section class="systems-section" id="systems" aria-labelledby="systems-title"><div class="wrap section"><div class="section-heading"><div><p class="eyebrow">02 / CURRENT EXPLORATIONS</p><h2 id="systems-title">Three systems.<br><em>One learning loop.</em></h2></div><p>I’m building the infrastructure around AI: how models improve, how they run, and how agents use them on real tasks.</p></div>
-<div class="system-status"><span class="status-dot"></span> Independent engineering projects <span class="status-separator">/</span> In active development</div>
-<div class="system-map" role="tablist" aria-label="Explore the model systems loop"><button class="system-tab" id="tab-foundry" role="tab" aria-selected="true" aria-controls="system-panel" data-system="foundry"><span class="system-number">01 / ADAPT</span><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="m30 8 22 12-22 12L8 20 30 8Z M8 30l22 12 22-12 M8 40l22 12 22-12"/></svg><strong>Model Foundry</strong><span>Version the model.<br>Make adaptation traceable.</span><span class="system-select">Explore <b>↗</b></span></button><span class="map-arrow" aria-hidden="true">→</span><button class="system-tab" id="tab-inferstack" role="tab" aria-selected="false" aria-controls="system-panel" tabindex="-1" data-system="inferstack"><span class="system-number">02 / SERVE</span><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><rect x="9" y="9" width="42" height="17" rx="3"/><rect x="9" y="34" width="42" height="17" rx="3"/><path d="M16 17h2m5 0h2m8 0h12M16 42h2m5 0h2m8 0h12"/></svg><strong>InferStack</strong><span>Run the model.<br>Measure what changes.</span><span class="system-select">Explore <b>↗</b></span></button><span class="map-arrow" aria-hidden="true">→</span><button class="system-tab" id="tab-factoryos" role="tab" aria-selected="false" aria-controls="system-panel" tabindex="-1" data-system="factoryos"><span class="system-number">03 / EXECUTE & EVALUATE</span><svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><rect x="22" y="6" width="16" height="16" rx="2"/><rect x="5" y="38" width="16" height="16" rx="2"/><rect x="39" y="38" width="16" height="16" rx="2"/><path d="M30 22v8H13v8m17-8h17v8"/></svg><strong>FactoryOS</strong><span>Execute real tasks.<br>Learn from the evidence.</span><span class="system-select">Explore <b>↗</b></span></button></div><div class="loop-caption"><span aria-hidden="true">↶</span> Traces, failures and evaluations inform the next iteration.</div>
-<div id="system-panel" role="tabpanel" aria-labelledby="tab-foundry" class="system-panel" tabindex="0"><div><p class="eyebrow" id="system-kind">MODEL LIFECYCLE & ADAPTATION</p><h3 id="system-question">What exactly changed<br>between two models?</h3></div><div><p id="system-description">Model Foundry brings model inspection, immutable artifacts, lineage, dataset controls and training recipes into a single workflow. The aim: make adaptation experiments inspectable and repeatable.</p><div class="tag-row" id="system-tags"><span>Artifact lineage</span><span>Adaptation recipes</span><span>Dataset controls</span></div><button class="text-link" id="system-more" data-story="foundry">Read project notes <span>↗</span></button></div></div>
-</div></section>
-<section class="wrap section leadership" aria-labelledby="leadership-title"><div class="section-heading"><div><p class="eyebrow">03 / HOW I LEAD</p><h2 id="leadership-title">Clarity is<br><em>a force multiplier.</em></h2></div><p>My work spans hiring, performance reviews, promotions, roadmap decisions and infrastructure budgets. The common thread is helping people make better decisions.</p></div><div class="principles"><article><span>01</span><h3>Give ownership context.</h3><p>Make the problem, constraints and decision boundaries clear. Good engineers need room to own the answer.</p></article><article><span>02</span><h3>Make quality repeatable.</h3><p>Build contracts, evaluation, observability and recovery into delivery. Reliability should survive the person who built it.</p></article><article><span>03</span><h3>Stay close to the system.</h3><p>Understand the architecture and the operational details. Technical depth makes prioritization and trade-offs more useful.</p></article></div></section>
-<section class="about-section wrap section" id="about" aria-labelledby="about-title"><div class="about-copy"><p class="eyebrow">04 / THE PERSON BEHIND THE WORK</p><h2 id="about-title">A builder.<br>A team leader.<br><em>Always a learner.</em></h2><p>Over the last decade, I’ve worked across marketplaces, insurance, geospatial AI and learning platforms. At Drive lah, I led 12–15 engineers supporting Singapore and Australia.</p><p>Since Drive lah, I’ve been building AI systems hands-on: an open-source inference engine, an agent evaluation lab and a post-training pipeline, each judged by measured results.</p><p>I’m now looking for a Head or Director of Engineering role where building a strong team and understanding the technology go hand in hand.</p><a class="text-link" href="assets/Sanjay-Kumar-Resume.pdf" target="_blank" rel="noopener">The full story, in my résumé <span>↗</span></a></div><div class="timeline" aria-label="Career timeline"><article><span class="timeline-year">NOW</span><h3>Independent AI engineering</h3><p>Building InferStack, FactoryOS and Model Foundry.</p></article><article><span class="timeline-year">AUG 2024 — JUL 2026</span><h3>Head of Engineering</h3><p>Drive lah / Drive mate</p><small>People, architecture, roadmap and operations.</small></article><article><span class="timeline-year">2020 — 2024</span><h3>Technical Lead</h3><p>Drive lah</p><small>Backend platforms, integrations and cloud infrastructure.</small></article><article><span class="timeline-year">2016 — 2020</span><h3>Building the foundations</h3><p>Josudo · Attentive AI · RenewBuy</p><small>Learning platforms, geospatial AI and insurance systems.</small></article></div></section>
-<section class="public-work wrap section" aria-labelledby="public-title"><div class="public-heading"><div><p class="eyebrow">05 / OPEN SOURCE</p><h2 id="public-title">Out in the open.</h2></div><a class="text-link" href="https://github.com/sanjoxtech" target="_blank" rel="noopener">On GitHub <span>↗</span></a></div><div class="repo-links"><a href="https://github.com/sanjoxtech/inferstack" target="_blank" rel="noopener"><span class="repo-icon" aria-hidden="true">⚡</span><div><h3>InferStack</h3><p>LLM inference engine with a fair vLLM/SGLang scorecard: ahead in 12 of 16 cells on one L4.</p></div><span aria-hidden="true">↗</span></a></div></section>
-<section class="contact-section" id="contact"><div class="wrap"><p class="eyebrow">THE NEXT CHAPTER</p><h2>Good teams.<br>Hard problems.<br><em>Let’s build.</em></h2><div class="contact-row"><a class="contact-email" href="mailto:sanjox.tech@gmail.com">sanjox.tech@gmail.com <span>↗</span></a><button class="copy-email" aria-label="Copy email address">Copy email</button><span class="copy-status" role="status"></span></div><p>Open to Head / Director of Engineering opportunities.</p><div class="footer-row"><a class="brand" href="#">sanjay<span class="brand-dot">.</span>kumar</a><span>Delhi, India · © <span id="year">2026</span></span><div><a href="https://www.linkedin.com/in/sanjoxtech/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/sanjoxtech" target="_blank" rel="noopener">GitHub ↗</a><a href="assets/Sanjay-Kumar-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a href="previous/">Version 01 ↗</a></div></div></div></section>
+<section id="work" class="wrap block">
+<div class="label">01 / Portfolio</div>
+<h2>Selected work<span>.</span></h2>
+<div class="projects">
+<article>
+<div class="art"><img src="assets/project-0.svg" alt="" loading="lazy"></div>
+<div class="info"><small>Open source · PyTorch / Triton</small><h3>InferStack</h3>
+<p>How much inference throughput can you get from one NVIDIA L4? I built a serving engine and put it up against vLLM and SGLang.</p>
+<details><summary>Read benchmark notes</summary><p>With continuous batching, prefix caching and speculative decoding, InferStack led in 12 of 16 tested configurations. The wins ranged from 1.13× to 1.55×. On prefill-heavy workloads, it fell behind. That distinction matters when a request carries a long document and needs only a short answer.</p><a href="https://github.com/sanjoxtech/inferstack">Explore the repository ↗</a></details></div>
+</article>
+<article>
+<div class="art"><img src="assets/project-1.svg" alt="" loading="lazy"></div>
+<div class="info"><small>Drive lah · Applied AI</small><h3>Eight production agents</h3>
+<p>My team shipped AI agents across two car-sharing markets. They handled 60% of support volume and fully resolved 35%.</p>
+<details><summary>Read the case study</summary><p>Customers needed help with bookings, payments and collections. We gave each agent tools to look up the right records, retained conversation state in Redis and kept a handoff path to a person.</p><p>Sales conversion reached 23%, compared with 11% for the human team. For the next platform, I directed the design of action limits, kill switches and release checks built from past cases.</p></details></div>
+</article>
+<article>
+<div class="art"><img src="assets/project-2.svg" alt="" loading="lazy"></div>
+<div class="info"><small>Independent · Agent evaluation</small><h3>FactoryOS</h3>
+<p>Can the same model solve more tasks if you change how it runs? I built a sandbox and evaluation lab to test that question.</p>
+<details><summary>Read the experiment</summary><p>I separated the code that runs an agent from the model itself. FactoryOS handles execution, approvals and isolated environments in Docker and Kubernetes. Changing the harness improved success by 28 percentage points on a held-out set of 270 coding tasks.</p></details></div>
+</article>
+<article>
+<div class="art"><img src="assets/project-3.svg" alt="" loading="lazy"></div>
+<div class="info"><small>Drive lah · Infrastructure</small><h3>Marketplace architecture</h3>
+<p>A trip can change after a customer pays. I led a redesign that gave reservations, pricing, deposits and payouts their own boundaries.</p>
+<details><summary>Explore the architecture</summary><p>We split the core into roughly 19 services with 43 gRPC contracts. A transactional outbox kept state changes and outgoing events together. Kafka carried those events to other services. CI checked for incompatible contract changes before release.</p><p>I wrote 27 playbooks covering operations from deployment through rollback, so the engineers inheriting each service could run it.</p></details></div>
+</article>
+</div>
+</section>
+<section class="wrap block" id="experience">
+<div class="label">02 / Career</div><h2>Experience<span>.</span></h2>
+<div class="role"><small>2020 — 2026</small><div><h3>Drive lah / Drive mate</h3><strong>Head of Engineering · Previously Technical Lead</strong><p>Led 12–15 engineers across Singapore and Australia. I owned hiring, the product roadmap and infrastructure budget, and led the team that replaced QuickBooks with an in-house ledger.</p></div></div>
+<div class="role"><small>2019 — 2020</small><div><h3>Josudo</h3><strong>Lead Developer</strong><p>Built the backend for coaching sessions, replay feedback and competitive leagues on a gaming education platform.</p></div></div>
+<div class="role"><small>2018 — 2019</small><div><h3>Attentive AI</h3><strong>Senior Software Engineer</strong><p>Connected machine learning models to geospatial data pipelines for mapping and change detection.</p></div></div>
+<div class="role"><small>2016 — 2018</small><div><h3>RenewBuy</h3><strong>Software Developer</strong><p>Built insurance partner APIs and payment integrations across motor, health and travel products.</p></div></div>
+<a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" download>Download résumé <svg><use href="#download"/></svg></a>
+</section>
+<section class="wrap block" id="about">
+<img src="sanjay.jpg" alt="Sanjay Kumar" width="767" height="800" loading="lazy">
+<div><div class="label">03 / About</div><h2>Hi, I’m Sanjay<span>.</span></h2>
+<p>I’m based in Delhi, India. I started out writing insurance APIs and eventually led engineering for a car-sharing marketplace. As Head of Engineering, I had to decide which tools to buy, which to build and who would be on call when they broke.</p>
+<p>These days I’m back in the code. I work on how to serve models efficiently and how to tell whether a change actually makes an agent better. My other project, Model Foundry, tracks which dataset and training recipe produced a model.</p>
+<a href="https://github.com/sanjoxtech">Follow my work on GitHub ↗</a></div>
+</section>
+<footer id="contact"><div class="wrap"><div class="label">04 / Contact</div><h2>Let’s talk<span>.</span></h2>
+<p>I’m open to engineering leadership and hands-on AI infrastructure roles.</p>
+<a class="email" href="mailto:sanjox.tech@gmail.com">sanjox.tech@gmail.com ↗</a>
+<div class="end"><a href="https://github.com/sanjoxtech">GitHub</a><a href="https://www.linkedin.com/in/sanjoxtech/">LinkedIn</a><a href="https://x.com/sanjoxbuilds">X</a><a href="#home">Back to top ↑</a></div></div></footer>
 </main>
-<dialog id="story-dialog" aria-labelledby="story-title"><div class="dialog-top"><span class="eyebrow" id="story-context"></span><button id="close-story" aria-label="Close case study">Close <span>×</span></button></div><div class="dialog-body"><h2 id="story-title"></h2><p class="story-lead" id="story-lead"></p><div id="story-content"></div><a class="text-link" href="mailto:sanjox.tech@gmail.com">Ask me about this work <span>↗</span></a></div></dialog>
 </body></html>
