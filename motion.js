@@ -7,21 +7,92 @@ const preference=matchMedia('(prefers-reduced-motion: reduce)');
 const canvas=scene.querySelector('canvas');
 const pen=canvas.getContext('2d');
 let running=!preference.matches, visible=true, frame, last=0, clock=0, moon=false;
-function switchSky(value){
-  moon=value;
+let mode='auto',shower=-20,coffee=-10;
+const moonIcon=sky.innerHTML;
+function setScene(value){
+  const hour=new Date().getHours();
+  mode=value;
+  const current=mode==='auto'?(hour<6||hour>=20?'night':hour<14?'sunrise':'sunset'):mode;
+  moon=current==='night';
   root.classList.toggle('midnight',moon);
-  sky.title=moon?'Switch to sunset':'Switch to night';
+  root.classList.toggle('dawn',current==='sunrise');
+  const next={sunrise:'sunset',sunset:'night',night:'sunrise'}[current];
+  sky.title='Switch to '+next+' · '+(mode==='auto'?'local time':'⌘ K for auto');
   sky.setAttribute('aria-label',sky.title);
-  sky.innerHTML=moon?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>':moonIcon;
+  sky.innerHTML=next==='night'?moonIcon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>';
+  sky.onclick=()=>setScene(next);
+  try{localStorage.setItem('landscape',mode)}catch{}
   paint(clock);
 }
-const moonIcon=sky.innerHTML;
-sky.onclick=()=>{
-  switchSky(!moon);
-  try{localStorage.setItem('sanjox-night',moon?'1':'0')}catch{}
-};
-try{if(localStorage.getItem('sanjox-night')==='1')switchSky(true)}catch{}
-
+function meteorShower(){
+  shower=clock;
+  if(!running){paint(clock+.9);setTimeout(()=>{shower=-20;paint(clock)},2300)}
+}
+const hero=document.querySelector('.hero');
+hero.addEventListener('pointermove',e=>{
+  if(!running||e.pointerType!=='mouse')return;
+  const rect=hero.getBoundingClientRect();
+  const a=e.clientX/rect.width-.5,b=(e.clientY-rect.top)/rect.height-.5;
+  scene.style.transform='translate('+(-a*14)+'px,'+(-b*10)+'px) scale(1.018)';
+  scene.querySelector('.stars').style.transform='translate('+(a*40)+'px,'+(b*25)+'px)';
+});
+hero.onpointerleave=()=>{scene.style.transform='';scene.querySelector('.stars').style.transform=''};
+hero.addEventListener('click',e=>{
+ if(e.target.closest('button,a'))return;
+ const r=scene.getBoundingClientRect();
+ const x=((e.clientX-r.left)*canvas.width/r.width-dx)/scale;
+ const y=((e.clientY-r.top)*canvas.height/r.height-dy)/scale;
+ if(x>1360&&x<1665&&y>405&&y<670&&running)coffee=clock;
+ else if(y<500)meteorShower();
+});
+function sipPhase(t){return t-coffee<4?t-coffee:t%23-11}
+function sipping(t){return sipPhase(t)>0&&sipPhase(t)<4}
+function extra(t){
+ const pixel=(x,y,w,h,c)=>{pen.fillStyle=c;pen.fillRect(Math.round(x),Math.round(y),w,h)};
+ for(let j=0;j<8;j++){
+   const x=790+(t*(4+j%3)+j*137)%880,y=112+(j*67)%195;
+   pen.globalAlpha=.16*Math.min(1,(x-790)/90,(1670-x)/90);
+   const shade=moon?'#a4baff':'#ffe0bc';
+   pixel(x,y,112,4,shade);pixel(x+31,y-4,65,4,shade);pixel(x+59,y-8,24,4,shade);
+ }
+ for(let j=0;j<25;j++){
+   pen.globalAlpha=.48+.45*Math.sin(j+t*1.4);
+   pixel(920+(j*91)%185,649+(j*7)%19,4,3,'#ffe8a7');
+ }
+ if(t-shower<4)for(let j=0;j<18;j++){
+  const u=t-shower-j*.13;
+  if(u<0||u>1.3)continue;
+  for(let k=0;k<22;k++){
+   pen.globalAlpha=(1-k/22)*Math.sin(u*2.4);
+   pixel(500+j*337%1300-u*390+k*5,j*37%120+u*179-k*2,5,3,'#fff2ce')
+  }
+ }
+ pen.globalAlpha=1;
+ // Pixel sleeve, hand and cup, registered to the sitting figure.
+ const phase=sipPhase(t);
+ if(phase>0&&phase<4){
+  const k=Math.min(1,phase,4-phase),ease=k*k*(3-2*k);
+  const x=1627-163*ease,y=611-104*ease;
+  const valley=moon?'#19194a':root.classList.contains('dawn')?'#11688b':'#382158';
+  pixel(1601,591,44,34,valley);
+  pixel(1601,615,44,10,'#0b0a20');
+  pixel(1601,615,33,2,'#b26646');
+  pen.save();
+  pen.translate(Math.round(x),Math.round(y));
+  pen.rotate(-.22*ease);
+  pixel(-24,-20,28,28,'#15122a');pixel(-24,-20,28,3,'#ffb85e');pixel(-23,-17,4,22,'#d57242');
+  pixel(4,-12,9,12,'#fe9945');pixel(4,-10,6,8,'#21172c');
+  pen.restore();
+  for(let i=0;i<=32;i++){
+    const f=i/32;
+    const px=1550+(x-1542)*f,py=584+(y-578)*f+14*Math.sin(Math.PI*f);
+    pixel(px-9,py-10,21,20,i>29?'#ae5742':'#14132d');
+    pixel(px-9,py-11,4,3,i>29?'#ffb150':'#824244')
+  }
+ }else{
+  for(let j=0;j<3;j++)pixel(1443+4*j,578+Math.sin(12*t+j)*2,4,3,'#ffb769')
+ }
+}
 // Project in the background image's coordinate system, including its responsive crop.
 let scale=1,dx=0,dy=0;
 function resize(){
@@ -60,7 +131,7 @@ function paint(t){
     pen.globalAlpha*=.16;pen.fillRect(a-3,b-3,9,9);
   }
   pen.fillStyle='#fff7d6';
-  for(let i=0;i<28;i++){
+  if(!sipping(t))for(let i=0;i<28;i++){
     const k=(t*.3+i/28)%1;
     pen.globalAlpha=(1-k)*.48;
     pen.fillRect(1619+Math.round(sin(k*11-t*2)*6+10*k),590-Math.round(80*k),5,4);
@@ -69,7 +140,7 @@ function paint(t){
     pen.globalAlpha=.45+.38*sin(t*3+x);
     pen.fillRect(x+Math.round(10*sin(y+t*1.5)),y,14+8*sin(t*2+y),2);
   }
-  pen.globalAlpha=1;
+  pen.globalAlpha=1;extra(t);
 }
 function loop(now){
   if(now-last>=1000/30){
@@ -85,88 +156,17 @@ function sync(){
   motion.title=running?'Pause motion':'Play motion';
   motion.setAttribute('aria-label',motion.title);
   motion.textContent=running?'Ⅱ':'▶';
-  document.querySelectorAll('.machine').forEach(el=>running?el.unpauseAnimations():el.pauseAnimations());
+  if(!running)hero.onpointerleave();
 }
 motion.onclick=()=>{running=!running;sync()};
 preference.onchange=()=>{running=!preference.matches;sync()};
 document.addEventListener('visibilitychange',sync);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(scene);
 
-// Illustrative flows, not live telemetry. Keep the text and SVG fallback without JS.
-const demos=[
-  ['#ba9bff','#5733ad',['Queue','Batch','Decode'],['Requests wait for a slot.','The GPU processes a batch together.','Each active request gets its next token.']],
-  ['#66f3cc','#136866',['Message','Agent','Handoff'],['A customer asks about a trip.','The agent looks up the booking.','A person takes over an exception.']],
-  ['#ff996b','#993c45',['Task','Sandbox','Score'],['Choose a held-out coding task.','Run the agent in an isolated environment.','Check the result against the tests.']],
-  ['#8dbfff','#2e50ad',['Trip','Event','Payout'],['A booking changes after payment.','The outbox records the change.','The payout service receives the event.']]
-];
-function tile(x,y,w,d,light,shade){
-  const h=w*.47;
-  return `<g transform="translate(${x} ${y})">
-  <path fill="${shade}" d="M${-w} 0 0 ${h} ${w} 0v${d}L0 ${h+d} ${-w} ${d}Z"/>
-  <path fill="#07051d" opacity=".45" d="M0 ${h} ${w} 0v${d}L0 ${h+d}Z"/>
-  <path fill="#12132a" stroke="${light}" stroke-width="1.5" d="M${-w} 0 0 ${-h} ${w} 0 0 ${h}Z"/>
-  <path fill="${light}" opacity=".22" d="M${-w} 0 0 ${-h} ${w} 0 0 ${h}Z"/>
-  <path stroke="${light}" stroke-width="2" d="M${-w+7} 8l10 5m4 2 4 2"/></g>`;
-}
-function icon(type,c){
-  const shapes={
-    Queue:'<path d="M-21-14h42m-42 14h42m-42 14h42" stroke-dasharray="9 4"/>',
-    Batch:'<rect x="-16" y="-16" width="32" height="32" rx="3"/><path d="M-7-7H7V7H-7ZM-9-24v8m9-8v8m9-8v8M-9 24v-8m9 8v-8m9 8v-8M-24-9h8m-8 9h8m-8 9h8M24-9h-8m8 9h-8m8 9h-8"/>',
-    Decode:'<path d="M-20-13-7 0-20 13M0 13h20"/>',
-    Message:'<path d="M-20-16h40v27H-6l-10 9v-9h-4zM-10-3h20" />',
-    Agent:'<rect x="-21" y="-12" width="42" height="29" rx="6"/><path d="M0-12v-10m-7 21v7m14-7v7"/>',
-    Handoff:'<circle cy="-9" r="9"/><path d="M-17 18q0-14 17-14t17 14"/>',
-    Task:'<path d="M-18-20h36v40h-36ZM-9-8h18m-18 8h18m-18 8h10"/>',
-    Sandbox:'<path d="M0-23 21-11V11L0 23-21 11v-22ZM-21-11 0 1 21-11M0 1v22"/>',
-    Score:'<circle r="21"/><path d="M-10 0-3 8 12-8"/>',
-    Trip:'<path d="M-22 12V0l6-14h32l6 14v12ZM-22 0h44M-15 6h4m22 0h4m-31 6v5m32-5v5"/>',
-    Event:'<path d="M4-23-16 3h14l-2 20L16-3H2Z"/>',
-    Payout:'<circle r="21"/><path d="M8-9H-3q-12 0-6 8L6 1q9 9-4 9h-10M0-15v30"/>'
-  };
-  return `<g fill="none" stroke="${c}" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">${shapes[type]}</g>`;
-}
-document.querySelectorAll('.art').forEach((art,i)=>{
-  const [light,shade,names,steps]=demos[i];
-  const points=[[100,140],[300,97],[500,140]];
-  const route="M100 140l80 37 120-80 120 80 80-37";
-  art.style.setProperty('--glow',light);
-  art.style.setProperty('--tint',shade);
-  art.innerHTML=`<svg class="machine" viewBox="0 0 600 235" aria-hidden="true">
-    <defs><pattern id="grid${i}" width="64" height="32" patternUnits="userSpaceOnUse"><path d="M0 16 32 0 64 16 32 32Z" fill="none" stroke="${light}" opacity=".12"/></pattern></defs>
-    <rect width="600" height="235" fill="url(#grid${i})"/>
-    <path stroke="${light}" d="${route}" fill="none" opacity=".4" stroke-width="3"/>
-    ${[0,1,2].map(j=>`<rect width="7" height="7" fill="${light}"><animateMotion path="${route}" dur="4.5s" begin="-${j*1.5}s" repeatCount="indefinite"/></rect>`).join('')}
-    ${points.map(([x,y],j)=>`<g class="station" transform="translate(${x} ${y})">
-    <ellipse cy="18" rx="71" ry="27" fill="${light}" opacity=".1"/>
-    ${tile(0,5,63,10,light,shade)}
-    <g class="floating" style="animation-delay:-${j}s">${j===1?tile(0,-9,61,8,light,shade):''}
-    ${tile(0,j===1?-23:-8,59,8,light,shade)}
-    <g transform="translate(0 ${j===1?-54:-40})">${icon(names[j],light)}</g></g>
-    <text y="${211-y}" text-anchor="middle" font-family="Plex,monospace" font-size="19" fill="currentColor">${names[j]}</text></g>`).join('')}
-    </svg><div class="walk"><span aria-live="polite"></span><button type="button">Next →</button></div>`;
-  const stations=art.querySelectorAll('.station');
-  const next=art.querySelector('.walk button');
-  const title=art.parentElement.querySelector('h3').textContent;
-  const selectors=names.map((name,k)=>{
-    const button=document.createElement('button');
-    button.className='select-step';
-    button.style.left=(k*100/3)+'%';
-    button.setAttribute('aria-label',title+' · '+name);
-    button.onclick=()=>{step=k;show()};
-    art.insertBefore(button,art.querySelector('.walk'));
-    return button;
-  });
-  let step=0;
-  function show(){
-    selectors.forEach((button,k)=>button.setAttribute("aria-pressed",String(k===step)));
-    stations.forEach((node,k)=>node.classList.toggle('active',step===k));
-    art.querySelector('.walk span').textContent=steps[step];
-    next.textContent=step===2?'Replay ↺':'Next →';
-    next.setAttribute('aria-label',(step===2?'Replay ':'Next step in ')+title);
-  }
-  next.onclick=()=>{step=(step+1)%3;show()};
-  show();
-});
+try{mode=localStorage.getItem('landscape')||'auto'}catch{}
+resize();setScene(mode);
+setInterval(()=>{if(mode==='auto')setScene('auto')},60000);
+
 sync();
 const reveal = new IntersectionObserver(entries=>{
   for(const e of entries)if(e.isIntersecting){

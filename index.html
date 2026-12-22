@@ -17,7 +17,10 @@
 <link rel="preload" as="image" href="assets/sunset.webp">
 <link rel="stylesheet" href="styles.css">
 <script defer src="script.js"></script>
+<link rel="stylesheet" href="lab.css">
 <script defer src="motion.js"></script>
+<script defer src="scorecard.js"></script>
+<script defer src="lab.js"></script>
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,72 +34,97 @@
 <a class="skip" href="#work">Skip to work</a>
 <main>
 <section class="hero" id="home" aria-label="Introduction">
-<div class="scene" aria-hidden="true"><div class="night"></div><canvas></canvas><div class="stars"></div><i></i></div>
+<div class="scene" aria-hidden="true"><div class="morning"></div><div class="night"></div><canvas></canvas><div class="stars"></div><i></i></div>
 <header class="wrap">
 <a class="brand" href="#home"><img src="assets/favicon.svg" alt="" width="42" height="42">sanjox<span>.</span></a>
-<nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#benchmarks">Benchmarks</a><a href="#writing">Writing</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <div class="tools"><button id="sky" aria-label="Switch to night" title="Switch to night"><svg viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg></button><a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#arrow"/></svg></a></div>
 <button class="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><b></b><b></b></button>
 </header>
 <div class="wrap center">
 <div class="status">Open to opportunities</div>
 <h1>Sanjay Kumar<span>.</span></h1>
-<h2>Engineering leader <em>&amp;</em> AI systems builder</h2>
-<p>Former Head of Engineering at Drive lah. I build distributed systems, production AI agents and open-source tools for LLM inference.</p>
-<div class="actions"><a class="primary" href="#contact">Get in touch <svg><use href="#arrow"/></svg></a>
+<h2>I lead engineering teams <em>&amp;</em> build AI systems.</h2>
+<p>Former Head of Engineering at Drive lah. I work on how models learn, how fast they run and how agents get real work done.</p>
+<div class="actions"><a class="primary" href="#work">Explore my work <svg><use href="#down"/></svg></a><a class="talk" href="#contact">Get in touch ↗</a>
 <div class="social"><a aria-label="GitHub" href="https://github.com/sanjoxtech"><svg><use href="#gh"/></svg></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/sanjoxtech/"><svg><use href="#in"/></svg></a><a aria-label="X" href="https://x.com/sanjoxbuilds"><svg><use href="#x"/></svg></a></div></div>
 </div>
 <div class="wrap base"><a href="#work"><svg><use href="#down"/></svg>Scroll to explore</a>
-<div class="tools"><button id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button><button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button></div></div>
+<div class="tools"><button id="cmd" aria-label="Open commands">⌘ K</button><button id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button><button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button></div></div>
 </section>
+<div class="stats wrap"><div><strong>8</strong>Production AI agents</div><div><strong>60%</strong>Support volume handled</div><div><strong>12–15</strong>Engineers led</div><div><strong>10+</strong>Years building</div></div>
 <section id="work" class="wrap block">
-<div class="label">01 / Portfolio</div>
-<h2>Selected work<span>.</span></h2>
-<div class="projects">
-<article>
-<div class="art"><img src="assets/project-0.svg" alt="" loading="lazy"></div>
-<div class="info"><small>Open source · PyTorch / Triton</small><h3>InferStack</h3>
+<div class="label">01 / Interactive lab</div><h2>Selected work<span>.</span></h2>
+<div id="choices" aria-label="Select a project"><button aria-pressed="true">InferStack</button><button aria-pressed="false">AI agents</button><button aria-pressed="false">FactoryOS</button><button aria-pressed="false">Marketplace</button><button aria-pressed="false">Model Foundry</button></div>
+<div class="labgrid"><div><article class="info"><small>Open source · PyTorch / Triton</small><h3>InferStack</h3>
 <p>How much inference throughput can you get from one NVIDIA L4? I built a serving engine and put it up against vLLM and SGLang.</p>
-<details><summary>Read benchmark notes</summary><p>With continuous batching, prefix caching and speculative decoding, InferStack led in 12 of 16 tested configurations. The wins ranged from 1.13× to 1.55×. On prefill-heavy workloads, it fell behind. That distinction matters when a request carries a long document and needs only a short answer.</p><a href="https://github.com/sanjoxtech/inferstack">Explore the repository ↗</a></details></div>
-</article>
-<article>
-<div class="art"><img src="assets/project-1.svg" alt="" loading="lazy"></div>
-<div class="info"><small>Drive lah · Applied AI</small><h3>Eight production agents</h3>
+<details><summary>Read benchmark notes</summary><p>With continuous batching, prefix caching and speculative decoding, InferStack led in 12 of 16 tested configurations. The wins ranged from 1.13× to 1.55×. On prefill-heavy workloads, it fell behind. That distinction matters when a request carries a long document and needs only a short answer.</p><a href="https://github.com/sanjoxtech/inferstack">Explore the repository ↗</a></details></article><article class="info"><small>Drive lah · Applied AI</small><h3>Eight production agents</h3>
 <p>My team shipped AI agents across two car-sharing markets. They handled 60% of support volume and fully resolved 35%.</p>
-<details><summary>Read the case study</summary><p>Customers needed help with bookings, payments and collections. We gave each agent tools to look up the right records, retained conversation state in Redis and kept a handoff path to a person.</p><p>Sales conversion reached 23%, compared with 11% for the human team. For the next platform, I directed the design of action limits, kill switches and release checks built from past cases.</p></details></div>
-</article>
-<article>
-<div class="art"><img src="assets/project-2.svg" alt="" loading="lazy"></div>
-<div class="info"><small>Independent · Agent evaluation</small><h3>FactoryOS</h3>
+<details><summary>Read the case study</summary><p>Customers needed help with bookings, payments and collections. We gave each agent tools to look up the right records, retained conversation state in Redis and kept a handoff path to a person.</p><p>Sales conversion reached 23%, compared with 11% for the human team. For the next platform, I directed the design of action limits, kill switches and release checks built from past cases.</p></details></article><article class="info"><small>Independent · Agent evaluation</small><h3>FactoryOS</h3>
 <p>Can the same model solve more tasks if you change how it runs? I built a sandbox and evaluation lab to test that question.</p>
-<details><summary>Read the experiment</summary><p>I separated the code that runs an agent from the model itself. FactoryOS handles execution, approvals and isolated environments in Docker and Kubernetes. Changing the harness improved success by 28 percentage points on a held-out set of 270 coding tasks.</p></details></div>
-</article>
-<article>
-<div class="art"><img src="assets/project-3.svg" alt="" loading="lazy"></div>
-<div class="info"><small>Drive lah · Infrastructure</small><h3>Marketplace architecture</h3>
+<details><summary>Read the experiment</summary><p>I separated the code that runs an agent from the model itself. FactoryOS handles execution, approvals and isolated environments in Docker and Kubernetes. Changing the harness improved success by 28 percentage points on a held-out set of 270 coding tasks.</p></details></article><article class="info"><small>Drive lah · Infrastructure</small><h3>Marketplace architecture</h3>
 <p>A trip can change after a customer pays. I led a redesign that gave reservations, pricing, deposits and payouts their own boundaries.</p>
-<details><summary>Explore the architecture</summary><p>We split the core into roughly 19 services with 43 gRPC contracts. A transactional outbox kept state changes and outgoing events together. Kafka carried those events to other services. CI checked for incompatible contract changes before release.</p><p>I wrote 27 playbooks covering operations from deployment through rollback, so the engineers inheriting each service could run it.</p></details></div>
-</article>
-</div>
-</section>
-<section class="wrap block" id="experience">
-<div class="label">02 / Career</div><div class="career-head"><h2>Experience<span>.</span></h2><a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" download>Download résumé <svg><use href="#download"/></svg></a></div>
+<details><summary>Explore the architecture</summary><p>We split the core into roughly 19 services with 43 gRPC contracts. A transactional outbox kept state changes and outgoing events together. Kafka carried those events to other services. CI checked for incompatible contract changes before release.</p><p>I wrote 27 playbooks covering operations from deployment through rollback, so the engineers inheriting each service could run it.</p></details></article><article class="info"><small>Independent · Post-training</small><h3>Model Foundry</h3>
+<p>I fine-tuned Qwen3.5-2B for coding. With GRPO and LoRA, success on unseen tasks rose from 13 to 41 out of 60.</p>
+<details><summary>Read the training notes</summary><p>Supervised fine-tuning on distilled coding trajectories reached 180/180 on an internal held-out set. I evaluated reinforcement learning separately on 60 unseen tasks. The two sets test different things, so their scores aren’t interchangeable.</p></details></article></div><div id="demo"></div></div></section>
+<section id="benchmarks" class="wrap block">
+<div class="label">02 / InferStack v1.16</div><h2>Benchmark explorer<span>.</span></h2>
+<p>One NVIDIA L4 · Qwen3.5-2B-Base · BF16 · Three rounds · 16 Nov 2026</p>
+<div class="chart">
+<div id="filters">
+<label>Workload<select id="workload"><option value="interactive">Interactive</option><option value="moderate">Moderate</option><option value="prefill_heavy">Prefill-heavy</option><option value="shared_prefix">Shared prefix</option></select></label>
+<label>Concurrency<select id="clients"><option>1</option><option>4</option><option>8</option><option>16</option></select></label>
+<label>Metric<select id="metric"><option>Output throughput</option><option>First token · p50</option><option>End to end · p95</option><option>Decode time</option></select></label></div>
+<div id="bars"></div><div id="reading" aria-live="polite"></div></div>
+<div class="source">Ranges show the lowest and highest results across three rounds. <a href="https://github.com/sanjoxtech/inferstack/blob/96038379dcd64aaf3a99f10cbe8bed2b24b4cf0c/docs/verification/evidence/p4-full-l4-3d08aa0-20261116/scorecard.md">Original scorecard ↗</a></div>
+</section><section class="wrap block" id="experience">
+<div class="label">03 / Career</div><div class="career-head"><h2>Experience<span>.</span></h2><a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" download>Download résumé <svg><use href="#download"/></svg></a></div>
 <details class="role"><summary><small>2020 — 2026</small><b>Drive lah / Drive mate</b><span>Technical Lead → Head of Engineering</span></summary><p>Led 12–15 engineers across Singapore and Australia. I owned hiring, the product roadmap and infrastructure budget, and led the team that replaced QuickBooks with an in-house ledger.</p></details>
 <details class="role"><summary><small>2019 — 2020</small><b>Josudo</b><span>Lead Developer</span></summary><p>Built the backend for coaching sessions, replay feedback and competitive leagues on a gaming education platform.</p></details>
 <details class="role"><summary><small>2018 — 2019</small><b>Attentive AI</b><span>Senior Software Engineer</span></summary><p>Connected machine learning models to geospatial data pipelines for mapping and change detection.</p></details>
 <details class="role"><summary><small>2016 — 2018</small><b>RenewBuy</b><span>Software Developer</span></summary><p>Built insurance partner APIs and payment integrations across motor, health and travel products.</p></details>
 
 </section>
+<section class="wrap block" id="writing">
+<div class="label">04 / Field notes</div><h2>Writing<span>.</span></h2>
+<details><summary>Where my inference engine loses to SGLang</summary>
+<p>At concurrency one, on the interactive workload, InferStack produced 96.7 tokens per second. SGLang produced 63.4. It would be easy to stop the comparison there.</p>
+<p>Try a different job. Sixteen people submit long prompts at once. On that prefill-heavy workload the order flips. SGLang delivers 323.9 tokens per second and InferStack delivers 236.1. I wanted to understand what happened to the people who were already waiting for their next token.</p>
+<p>The decode column provides a clue. InferStack takes 61.2 milliseconds per token in that test, while SGLang takes 21.6. My working explanation is that long prompts keep already-running requests waiting. Those numbers alone can’t establish the cause. I’d test it by splitting prompt processing into smaller chunks and timing the gaps between decode steps.</p>
+<a href="#benchmarks" id="loss">Load the losing workload ↑</a></details>
+<details><summary>What “handled” meant for eight production agents</summary>
+<p>At Drive lah, agents handled 60% of support volume and fully resolved 35%. Those numbers answer two different questions. The first tells me how often the system gets involved. The second tells me how often the customer can finish without waiting for a person.</p>
+<p>Take a booking change as an example. An agent can find the trip, look up the payment and explain the policy. If someone needs to approve an exception, the conversation still belongs in the handoff count. Counting a useful lookup as a resolution would hide the remaining work.</p>
+<p>That distinction shaped the next platform design. I wanted action limits, a record of which rule allowed an action, and a way to turn off one action without taking down every agent. A useful review starts with one conversation and follows it all the way to the outcome.</p></details>
+<details><summary>Changing the harness gained 28 percentage points</summary>
+<p>When an agent fails a coding task, the model is only one place to look. The harness chooses what files to show it, how to run its commands and which test failures make it back into context.</p>
+<p>For FactoryOS I kept the model, tasks and checker fixed and ran agents in isolated sandboxes. One harness change improved success by 28 percentage points on 270 unseen coding tasks. The 95% confidence interval ran from +22 to +34 points.</p>
+<p>Here’s how I’d investigate a new failure. Replay the task, find the first failing test, then look for that failure in the agent’s next input. If the test ran but its output never reached the agent, switching models would be an expensive way to debug a missing message.</p></details>
+<details><summary>Why we replaced QuickBooks with our own ledger</summary>
+<p>Our car-sharing business operated in Singapore and Australia. The finance team needed a consolidated monthly profit and loss statement in USD. Getting there meant connecting invoices to vendors, categorising transactions and keeping duplicate records out of the totals.</p>
+<p>I led the team that brought that workflow in-house. Claude extracted invoice fields. Retrieval helped categorise transactions against previous examples. Vendor matching and duplicate detection sat between those suggestions and the monthly report.</p>
+<p>The question I’d ask before making that decision again is who owns an exception six months from now. A team taking on a ledger also takes on the work of tracing a wrong total back to an invoice. That responsibility belongs in the build-versus-buy calculation.</p></details>
+</section>
+<section class="wrap block" id="now"><div class="label">05 / December 2026</div><h2>Now<span>.</span></h2>
+<div class="updates"><div><small>Research &amp; open source</small><h3>Faster inference, reliable tests</h3>
+<p>How do you stop a faster kernel from quietly producing the wrong answer? My latest InferStack work runs GPU tests against the patched code before a speed comparison.</p>
+<a href="https://github.com/sanjoxtech/inferstack/commit/96038379dcd64aaf3a99f10cbe8bed2b24b4cf0c">Read the GPU test change ↗</a>
+<a href="https://github.com/sanjoxtech?tab=repositories">Latest repositories ↗</a></div>
+<div><small>Recent posts on X</small><a href="https://x.com/sanjoxbuilds/status/2135428007427035573">Saved logins with approval on by default. Nice balance. ↗</a>
+<a href="https://x.com/sanjoxbuilds/status/2135402647926771719">40k+ lines of Blender Python for a childhood film. Sai went all in without a video model 😳 ↗</a>
+<a href="https://x.com/sanjoxbuilds/status/2135395163866608035">How would you test which actions Google’s oversight agent sends to AI reasoning? ↗</a>
+<a href="https://x.com/sanjoxbuilds">Latest on X ↗</a></div></div></section>
 <section class="wrap block" id="about">
 <img src="assets/sanjay.webp" alt="Sanjay Kumar" width="1254" height="1254" loading="lazy">
-<div><div class="label">03 / About</div><h2>Hi, I’m Sanjay<span>.</span></h2>
+<div><div class="label">06 / About</div><h2>Hi, I’m Sanjay<span>.</span></h2>
 <p>I’m based in Delhi, India. I started out writing insurance APIs and eventually led engineering for a car-sharing marketplace. As Head of Engineering, I had to decide which tools to buy, which to build and who would be on call when they broke.</p>
 <p>These days I’m back in the code. I work on how to serve models efficiently and how to tell whether a change actually makes an agent better. My other project, Model Foundry, tracks which dataset and training recipe produced a model.</p>
 <a href="https://github.com/sanjoxtech">Follow my work on GitHub ↗</a></div>
 </section>
-<footer id="contact"><div class="wrap"><div class="label">04 / Contact</div><h2>Let’s talk<span>.</span></h2>
+<footer id="contact"><div class="wrap"><div class="label">07 / Contact</div><h2>Let’s talk<span>.</span></h2>
 <p>I’m open to engineering leadership and hands-on AI infrastructure roles.</p>
 <a class="email" href="mailto:sanjox.tech@gmail.com">sanjox.tech@gmail.com ↗</a>
 <div class="end"><a href="https://github.com/sanjoxtech">GitHub</a><a href="https://www.linkedin.com/in/sanjoxtech/">LinkedIn</a><a href="https://x.com/sanjoxbuilds">X</a><a href="#home">Back to top ↑</a></div></div></footer>
 </main>
+<dialog id="palette"><div><label for="query">sanjox ~ $</label><input id="query" autocomplete="off" placeholder="Type a command…" aria-label="Find a command"><button aria-label="Close" id="dismiss">×</button></div><div id="options"></div></dialog>
 </body></html>
