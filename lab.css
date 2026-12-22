@@ -64,9 +64,9 @@ select{display:block;width:100%;margin-top:7px;cursor:pointer}
 #writing summary{width:100%;display:flex;justify-content:space-between;gap:16px;font-size:clamp(18px,1.65vw,26px);letter-spacing:-.035em;color:var(--ink)}
 #writing summary:hover,#writing summary:after,#writing details[open] summary{color:var(--accent)}
 #writing p{max-width:68ch}
-.updates{display:grid;grid-template-columns:1fr 1fr;gap:8%}
-.updates a,#writing a{display:block;margin-top:18px}
-.updates div+div a{border-bottom:1px solid var(--line);padding-bottom:12px;color:var(--ink)}
+.updates{max-width:68ch}
+.updates a{display:inline-block;margin:18px 24px 0 0}
+#writing a{display:block;margin-top:18px}
 dialog{width:min(520px,92%);color:var(--ink);padding:18px;box-shadow:0 24px 100px #0009}
 dialog::backdrop{background:#030310ac;backdrop-filter:blur(7px)}
 dialog>div:first-child{display:flex;align-items:center;gap:10px;font:var(--mono);color:var(--accent)}
@@ -85,7 +85,7 @@ header .resume{padding:8px 10px}
 .center h2{font-size:2.2vw}
 }
 @media(max-width:900px){
-.labgrid,.updates{grid-template-columns:1fr;gap:30px}
+.labgrid{grid-template-columns:1fr;gap:30px}
 .stats{grid-template-columns:1fr 1fr;gap:24px 8px}
 .stats>div{padding-left:0;border:0}
 #filters label{min-width:125px}

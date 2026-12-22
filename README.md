@@ -19,5 +19,5 @@ motion.js draws the birds, river glints, steam and fireflies relative to the her
 
 - lab.js mounts the demos and command palette. The support scenario, trace, queue and outage controls run in-browser. The Model Foundry counts are internal aggregate results. Its example is illustrative.
 - scorecard.js holds the 48 engine/workload records from the pinned public v1.16 scorecard linked in index.html. Keep the engine order, units and ranges consistent when updating. No GPU or API required.
-- The Now section is a dated snapshot. Refresh its date, commit and published post links together. No X or GitHub credentials are used on the site.
+- The Now section is a dated snapshot. Refresh its date and commit link together. No X or GitHub credentials are used on the site.
 - The scene follows local time by default (06:00 sunrise, 14:00 sunset and 20:00 night). Use Cmd/Ctrl K and theme auto to reset a manual override.
