@@ -10,3 +10,7 @@ No build, tracking scripts, remote fonts or API keys.
 - script.js handles the mobile menu and optional Web Audio composition. Sound starts only on request and stops when the page is hidden.
 - The hero uses original AI-generated pixel artwork. The four project illustrations and avatar mark are SVGs. Manrope and IBM Plex Mono licenses are in assets.
 - Keep CNAME, robots.txt and sitemap.xml at the root. Publishing from main changes the public site.
+
+## Scene and projects
+
+motion.js draws the birds, river glints, steam and fireflies relative to the hero image. The moon toggle remembers the selected scene locally. The motion button pauses the canvas, CSS and SVG animations. The walkthroughs are illustrative three-step explanations, with a static fallback when JavaScript is disabled. The experience section uses native expandable disclosures.

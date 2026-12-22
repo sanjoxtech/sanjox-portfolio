@@ -17,6 +17,7 @@
 <link rel="preload" as="image" href="assets/sunset.webp">
 <link rel="stylesheet" href="styles.css">
 <script defer src="script.js"></script>
+<script defer src="motion.js"></script>
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,11 +31,11 @@
 <a class="skip" href="#work">Skip to work</a>
 <main>
 <section class="hero" id="home" aria-label="Introduction">
-<div class="scene" aria-hidden="true"><div class="stars"></div><i></i></div>
+<div class="scene" aria-hidden="true"><div class="night"></div><canvas></canvas><div class="stars"></div><i></i></div>
 <header class="wrap">
 <a class="brand" href="#home"><img src="assets/favicon.svg" alt="" width="42" height="42">sanjox<span>.</span></a>
 <nav id="links" aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#arrow"/></svg></a>
+<div class="tools"><button id="sky" aria-label="Switch to night" title="Switch to night"><svg viewBox="0 0 24 24"><path d="M21 14a9.3 9.3 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg></button><a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" target="_blank" rel="noopener">Résumé <svg><use href="#arrow"/></svg></a></div>
 <button class="menu" aria-controls="links" aria-expanded="false" aria-label="Toggle navigation"><b></b><b></b></button>
 </header>
 <div class="wrap center">
@@ -46,7 +47,7 @@
 <div class="social"><a aria-label="GitHub" href="https://github.com/sanjoxtech"><svg><use href="#gh"/></svg></a><a aria-label="LinkedIn" href="https://www.linkedin.com/in/sanjoxtech/"><svg><use href="#in"/></svg></a><a aria-label="X" href="https://x.com/sanjoxbuilds"><svg><use href="#x"/></svg></a></div></div>
 </div>
 <div class="wrap base"><a href="#work"><svg><use href="#down"/></svg>Scroll to explore</a>
-<button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button></div>
+<div class="tools"><button id="motion" aria-label="Pause motion" title="Pause motion">Ⅱ</button><button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button></div></div>
 </section>
 <section id="work" class="wrap block">
 <div class="label">01 / Portfolio</div>
@@ -79,15 +80,15 @@
 </div>
 </section>
 <section class="wrap block" id="experience">
-<div class="label">02 / Career</div><h2>Experience<span>.</span></h2>
-<div class="role"><small>2020 — 2026</small><div><h3>Drive lah / Drive mate</h3><strong>Head of Engineering · Previously Technical Lead</strong><p>Led 12–15 engineers across Singapore and Australia. I owned hiring, the product roadmap and infrastructure budget, and led the team that replaced QuickBooks with an in-house ledger.</p></div></div>
-<div class="role"><small>2019 — 2020</small><div><h3>Josudo</h3><strong>Lead Developer</strong><p>Built the backend for coaching sessions, replay feedback and competitive leagues on a gaming education platform.</p></div></div>
-<div class="role"><small>2018 — 2019</small><div><h3>Attentive AI</h3><strong>Senior Software Engineer</strong><p>Connected machine learning models to geospatial data pipelines for mapping and change detection.</p></div></div>
-<div class="role"><small>2016 — 2018</small><div><h3>RenewBuy</h3><strong>Software Developer</strong><p>Built insurance partner APIs and payment integrations across motor, health and travel products.</p></div></div>
-<a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" download>Download résumé <svg><use href="#download"/></svg></a>
+<div class="label">02 / Career</div><div class="career-head"><h2>Experience<span>.</span></h2><a class="resume" href="assets/Sanjay-Kumar-Resume.pdf" download>Download résumé <svg><use href="#download"/></svg></a></div>
+<details class="role"><summary><small>2020 — 2026</small><b>Drive lah / Drive mate</b><span>Technical Lead → Head of Engineering</span></summary><p>Led 12–15 engineers across Singapore and Australia. I owned hiring, the product roadmap and infrastructure budget, and led the team that replaced QuickBooks with an in-house ledger.</p></details>
+<details class="role"><summary><small>2019 — 2020</small><b>Josudo</b><span>Lead Developer</span></summary><p>Built the backend for coaching sessions, replay feedback and competitive leagues on a gaming education platform.</p></details>
+<details class="role"><summary><small>2018 — 2019</small><b>Attentive AI</b><span>Senior Software Engineer</span></summary><p>Connected machine learning models to geospatial data pipelines for mapping and change detection.</p></details>
+<details class="role"><summary><small>2016 — 2018</small><b>RenewBuy</b><span>Software Developer</span></summary><p>Built insurance partner APIs and payment integrations across motor, health and travel products.</p></details>
+
 </section>
 <section class="wrap block" id="about">
-<img src="sanjay.jpg" alt="Sanjay Kumar" width="767" height="800" loading="lazy">
+<img src="assets/sanjay.webp" alt="Sanjay Kumar" width="1254" height="1254" loading="lazy">
 <div><div class="label">03 / About</div><h2>Hi, I’m Sanjay<span>.</span></h2>
 <p>I’m based in Delhi, India. I started out writing insurance APIs and eventually led engineering for a car-sharing marketplace. As Head of Engineering, I had to decide which tools to buy, which to build and who would be on call when they broke.</p>
 <p>These days I’m back in the code. I work on how to serve models efficiently and how to tell whether a change actually makes an agent better. My other project, Model Foundry, tracks which dataset and training recipe produced a model.</p>
